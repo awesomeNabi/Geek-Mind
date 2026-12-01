@@ -64,7 +64,7 @@ MAGIC controls the Microduck robot in a simulated apartment through its existing
 
 With MAGIC and the simulator environments prepared, run `cd integrations/microduck` from this repository, then `bash run.sh chat` and open `http://127.0.0.1:8780`. A real-model instruction—“向左转20度，然后坐下，再站起来”—completed all three actions. The fixed five-action demo and 23 automated checks also passed (project-reported, 2026-11-09). These are simulation integration checks; physical Microduck operation is not yet validated.
 
-See the [Microduck integration guide](MICRODUCK.md) for workspace requirements, startup, tools, results, and cancellation boundaries, or [explore the website section](https://awesomenabi.github.io/Geek-Mind/#microduck). The adapter source, launcher, live viewer, configuration templates, and tests are included in [`integrations/microduck/`](integrations/microduck/). Its [setup guide](integrations/microduck/README.md) describes the external MAGIC and simulator environments.
+See the [Microduck integration guide](MICRODUCK.md) for workspace requirements, startup, tools, results, and cancellation boundaries. The adapter source, launcher, live viewer, configuration templates, and tests are included in [`integrations/microduck/`](integrations/microduck/). Its [setup guide](integrations/microduck/README.md) describes the external MAGIC and simulator environments.
 
 ## Benchmark Evaluation
 
