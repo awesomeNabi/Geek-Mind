@@ -59,15 +59,16 @@ function Replay({ clip }: { clip: typeof clips[number] }) {
         <source src={`${media}.mp4`} type="video/mp4" />
         {t('Your browser does not support video.')} <a href={`${media}.mp4`}>{t('Open video')}</a>
       </video>
+      {!started && !failed && <button type="button" className="harness-play" aria-label={playLabel} onClick={() => {
+        void video.current?.play().then(() => video.current?.focus()).catch(() => setFailed(true));
+      }}><Play size={20} fill="currentColor" /></button>}
     </div>
     <figcaption className="harness-replay-caption">
       <div>
         <strong>{t(clip.scene)}{'liftCm' in clip && <span className="harness-lift"> · {t('{cm} cm lift').replace('{cm}', clip.liftCm.toFixed(2))}</span>}</strong>
         <p>{t(clip.description)}</p>
       </div>
-      {!started && !failed ? <button type="button" className="harness-play" onClick={() => {
-        void video.current?.play().then(() => video.current?.focus()).catch(() => setFailed(true));
-      }}><Play size={15} fill="currentColor" />{playLabel}</button> : <a className="harness-play" href={`${media}.mp4`} target="_blank" rel="noopener noreferrer">{t('Open video')}<ArrowUpRight size={14} /></a>}
+      <a href={`${media}.mp4`} target="_blank" rel="noopener noreferrer">{t('Open video')}<ArrowUpRight size={14} /></a>
     </figcaption>
   </figure>;
 }

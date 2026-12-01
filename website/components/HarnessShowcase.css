@@ -1,3 +1,5 @@
+#harness { scroll-margin-top: 0; }
+
 .harness-screening {
   margin-top: 26px;
   gap: 0;
@@ -41,21 +43,21 @@
 .harness-replay-screen { position: relative; background: #111c17; }
 .harness-replay-screen video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .harness-play {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 9px 15px;
-  border: 1px solid #a6d8ac;
-  border-radius: 6px;
-  background: #a6d8ac;
-  color: #16291e;
-  white-space: nowrap;
-  font-size: 12px;
-  font-weight: 500;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5vw, 58px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #d1e5d2;
+  border-radius: 50%;
+  background: #14291fed;
+  color: #f3f9f2;
 }
-.harness-play:hover { background: #bde4c0; }
+.harness-play:hover { background: #325840; }
 .harness-play:focus-visible { outline-color: #b1e5b9; }
 
 .harness-replay-caption, .harness-footage-note {
@@ -71,7 +73,8 @@
 .harness-lift { color: #bde4c0; font-variant-numeric: tabular-nums; }
 .harness-footage-note { flex-wrap: wrap; margin-top: 12px; color: var(--muted-foreground); }
 .harness-footage-note p { flex: 1 1 340px; }
-.harness-footage-note a { display: inline-flex; align-items: center; gap: 6px; color: var(--green); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.harness-replay-caption a, .harness-footage-note a { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.harness-footage-note a { color: var(--green); }
 
 .harness-mechanism-title {
   margin-top: 38px;
