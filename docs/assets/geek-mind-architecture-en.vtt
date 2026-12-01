@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.000 --> 00:03.950 line:88%
+A text request or voice transcript supplies the goal.
+
+00:04.000 --> 00:07.950 line:88%
+Calibrated RGB-D and live robot state become structured context for the planner.
+
+00:08.000 --> 00:11.550 line:88%
+The runtime validates and commits a plan revision to SQLite before dispatch.
+
+00:11.600 --> 00:16.950 line:88%
+DAG dependencies release eligible nodes in order. Progress and action receipts stay in the journal.
+
+00:17.000 --> 00:21.450 line:88%
+The action schema describes allowed skills, the current observation and typed arguments.
+
+00:21.500 --> 00:25.600 line:88%
+The gateway validates and records each command before sending it to the configured robot binding.
+
+00:25.650 --> 00:27.950 line:88%
+Shared arm actions map to RoboVerse joint commands or LIBERO-Agent metric OSC.
+
+00:28.000 --> 00:31.400 line:88%
+The action check compares measured motion with the commanded target.
+
+00:31.450 --> 00:34.550 line:88%
+On the DAG path, a registered node verifier can check fresh world state before advancing.
+
+00:34.600 --> 00:38.950 line:88%
+The independent goal check can still fail even when an individual motion passes.
+
+00:39.000 --> 00:42.850 line:88%
+After a known failure, confirmed steps remain complete. Refresh the observation.
+
+00:42.900 --> 00:46.300 line:88%
+If an effect is unknown, query the original command ID and hold new motion.
+
+00:46.350 --> 00:48.800 line:88%
+Retry the failed stage with an updated target, then continue the stages that never ran.
+
+00:48.850 --> 00:52.000 line:88%
+Finish once the independent evaluator passes and the verdict is recorded.

@@ -57,7 +57,7 @@ export default function MicroduckSimulation() {
       <div><span className="eyebrow">{t('MICRODUCK / PLANNING & RECOVERY')}</span><h3>{t('One goal. Four plans. A recovered task.')}</h3></div>
       <span className="md-outcome"><ShieldCheck size={16} />{t('Task verified')}</span>
     </div>
-    <p className="section-intro">{t('A real model-planned task in the apartment simulator. Three attempts fail along the way. MAGIC keeps the verified work, feeds the failures back to the model, and completes the remaining steps.')}</p>
+    <p className="section-intro">{t('A real model-planned task in the apartment simulator. Three attempts fail along the way. Geek Mind keeps the verified work, feeds the failures back to the model, and completes the remaining steps.')}</p>
     <div className="md-instruction"><span className="eyebrow">{t('THE USER REQUEST')}</span><blockquote lang={locale === 'zh-CN' ? 'zh-CN' : 'en'}>“{locale === 'zh-CN' ? recovery.goal.original : recovery.goal.english}”</blockquote>{locale === 'en' && <p lang="zh-CN">{recovery.goal.original}</p>}</div>
     <dl className="md-metrics" aria-label={t('Recorded task results')}>
       <div><dt>{t('Model replans')}</dt><dd>{recovery.metrics.replans}<span>{t('after execution failures')}</span></dd></div>

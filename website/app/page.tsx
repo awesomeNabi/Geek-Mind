@@ -1,13 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronUp, Code2, Copy, Expand, GitFork as Github, MoveRight, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronUp, Copy, GitFork as Github, MoveRight, Pause, Play, Workflow } from 'lucide-react';
+import ArchitectureFilm from '@/components/ArchitectureFilm';
 import EmbodimentScene from '@/components/embodiment/EmbodimentScene';
 import OptimusBenchmark from '@/components/OptimusBenchmark';
 import MicroduckSimulation from '@/components/MicroduckSimulation';
 import HarnessShowcase from '@/components/HarnessShowcase';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-
 import { LanguageSwitch, useLanguage } from '@/lib/i18n';
 
 const repo = 'https://github.com/awesomeNabi/Geek-Mind';
@@ -58,7 +57,7 @@ export default function Home() {
         <p className="hero-title">{t("One agent runtime.")}<br />{t("Multiple embodiments.")}</p>
         <p className="hero-summary">{t("Connecting multimodal perception, task planning,")}<br className="desktop-break" /> {t("and physical action in a shared closed loop.")}</p>
         <div className="hero-meta"><span>Go2</span><span>ARX X5</span><span>{t("Microduck / Sim")}</span></div>
-        <div className="project-links"><a href={repo} target="_blank" rel="noopener noreferrer">[<Github size={17} /> {t("Code")}<ArrowUpRight size={15} />]</a><a href="#harness">[<Play size={16} /> {t("Cross-embodiment demos")}<ArrowDown size={15} />]</a><a href={`${repo}#architecture`} target="_blank" rel="noopener noreferrer">[<Code2 size={17} /> {t("Documentation")}<ArrowUpRight size={15} />]</a></div>
+        <div className="project-links"><a href={repo} target="_blank" rel="noopener noreferrer">[<Github size={17} /> {t("Code")}<ArrowUpRight size={15} />]</a><a href="#harness">[<Play size={16} /> {t("Cross-embodiment demos")}<ArrowDown size={15} />]</a><a href="#architecture">[<Workflow size={17} /> {t("Architecture film")}<ArrowDown size={15} />]</a></div>
         </div><EmbodimentScene debug={import.meta.env.DEV && new URLSearchParams(window.location.search).has("scene-review")} fixedTime={import.meta.env.DEV && new URLSearchParams(window.location.search).has("t") ? Number(new URLSearchParams(window.location.search).get("t")) : undefined} /></div>
         <div className="hero-rule"><span>{t("A SHARED MIND. A PHYSICAL WORLD.")}</span><a href="#harness" aria-label={t("Read about cross-embodiment execution")}><ArrowDown size={19} /></a></div>
       </section>
@@ -84,22 +83,7 @@ export default function Home() {
       <section id="closed-loop" className="content-section" aria-labelledby="closed-loop-title"><Heading number="03" title={t("Perception is only the beginning")} id="closed-loop" /><p className="section-intro">{t("A shared Cortex loop connects what the robot observes to what it does next. Execution feedback updates the context, allowing the task to progress from the latest state.")}</p><div className="loop-grid">{stages.map(([name, detail, description], i) => <div className="loop-stage" key={name}><div className="stage-top"><span>0{i + 1}</span>{i < 4 ? <MoveRight size={20} /> : <span className="return-symbol">↲</span>}</div><h3>{t(name)}</h3><p className="stage-detail">{t(detail)}</p><p>{t(description)}</p></div>)}</div><div className="feedback-line"><span>↳</span><span>{t("Verified results return to context.")}</span><span className="line" /><span>↰</span></div><div className="guardrails"><div><span className="eyebrow">{t("THROUGHOUT THE LOOP")}</span><h3>{t("Execution with boundaries.")}</h3></div><p>{t("Configuration validation. Hardware preflight. Fresh inputs. Bounded execution. Result verification. Cancellation.")}</p></div></section>
       <section id="architecture" className="content-section" aria-labelledby="architecture-title">
         <Heading number="04" title={t("A shared mind, a layered system")} id="architecture" />
-        <p className="section-intro">{t("Structured observations feed a task planner and persistent runtime. Task plans pass through an execution gateway to embodiment adapters; independent verifiers check progress and guide recovery.")}</p>
-        <Dialog>
-          <DialogTrigger className="architecture-trigger" aria-label={t("Enlarge Geek Mind architecture diagram")}>
-            <img src="./media/geek-mind-architecture.svg" width="1800" height="1200" alt={t("Five-stage Geek Mind architecture: Perception, Cortex + Runtime, Skills / Tools, Robot Execution, and Verifier + Recovery, with persistent state and Go2 and ARX X5 embodiments")} loading="lazy" />
-            <span className="enlarge-label"><Expand size={15} />{t("Explore full architecture")}</span>
-          </DialogTrigger>
-          <DialogContent className="architecture-dialog">
-            <DialogTitle>{t("Geek Mind Architecture")}</DialogTitle>
-            <DialogDescription>{t("Task planning, durable execution, persistent state and memory, and evidence-based verification form a shared feedback loop.")}</DialogDescription>
-            <div className="architecture-scroll"><img src="./media/geek-mind-architecture.svg" width="1800" height="1200" alt={t("Full-size five-stage Geek Mind architecture diagram with task plans, persistent state, verifiers, recovery, and Go2 and ARX X5 embodiments")} /></div>
-            <a href="./media/geek-mind-architecture.svg" target="_blank" rel="noopener noreferrer" className="inline-link">{t("Open SVG diagram")} <ArrowUpRight size={15} /></a>
-            <a href="./media/geek-mind-architecture.pdf" target="_blank" rel="noopener noreferrer" className="inline-link">{t("Open original PDF")} <ArrowUpRight size={15} /></a>
-          </DialogContent>
-        </Dialog>
-        <p className="figure-caption">{t("02 / System architecture. Perceive → Plan → Persist → Execute → Verify → Update / Recover.")}</p>
-        <p className="figure-caption">{t("Implementation scope: the full plan–runtime–gateway path is implemented in MAGIC v2 / Optimus. Go2 and ARX X5 retain their existing hardware profiles; v2 gateway and domain-verifier integration is planned.")}</p>
+        <ArchitectureFilm />
       </section>
       <section id="embodiments" className="content-section" aria-labelledby="embodiments-title"><Heading number="05" title={t("Different bodies. The same task loop")} id="embodiments" /><p className="section-intro">{t("Configuration-driven providers and connectors adapt the runtime to each platform. Select a deployment profile to explore its role.")}</p><Tabs defaultValue="go2" className="embodiment-tabs"><TabsList variant="line" className="profile-tabs" aria-label={t("Deployment profiles")}>{profiles.map(p => <TabsTrigger value={p.id} key={p.id}>{t(p.label)}</TabsTrigger>)}</TabsList>{profiles.map(p => <TabsContent value={p.id} key={p.id} className="profile-panel"><div className={`hardware-visual ${p.id === 'combined' ? 'combined' : ''}`}><span className="hardware-label">{t(p.kind)}</span><img src={`./media/${p.image}`} alt={t(p.alt)} width={p.id === 'combined' ? 5712 : 600} height={p.id === 'combined' ? 4284 : 600} loading="lazy" /><span className="hardware-index">{p.id === 'go2' ? 'E—01' : p.id === 'arx' ? 'E—02' : 'Go2 + PiPER'}</span></div><div className="profile-copy"><span className="eyebrow">{t(p.kind)}</span><h3>{t(p.title)}</h3><p>{t(p.description)}</p><ul className="capability-list">{p.tags.map(tag => <li key={tag}><Check size={15} />{t(tag)}</li>)}</ul><a href={`${repo}/blob/main/${p.doc}`} target="_blank" rel="noopener noreferrer" className="inline-link">{t("Deployment guide")} <ArrowUpRight size={16} /></a><p className="profile-note">{t(p.note)}</p></div></TabsContent>)}</Tabs></section>
       <section id="demonstration" className="content-section" aria-labelledby="demonstration-title"><Heading number="06" title={t("Out of the interface. Into the world")} id="demonstration" /><div className="demo-layout"><div className="demo-copy"><span className="eyebrow">{t("PROJECT DEMONSTRATION")}</span><h3>{t("From a request")}<br />{t("to a real-world task.")}</h3><p>{t("See Geek Mind in a physical environment, bringing the runtime’s perception, planning, and execution path together.")}</p><button className="watch-button" onClick={() => { if (demoPlaying) demoRef.current?.pause(); else void demoRef.current?.play().catch(() => {}); }}>{demoPlaying ? <Pause size={17} /> : <Play size={17} />}{t(demoPlaying ? 'Pause demonstration' : 'Watch demonstration')}<ArrowRight size={17} /></button><p className="demo-note">{t("Original project video · Chinese narration")}</p></div><figure className="demo-video"><video ref={demoRef} controls playsInline preload="none" poster="./media/geek-mind-demo-cover.jpg" onPlay={() => setDemoPlaying(true)} onPause={() => setDemoPlaying(false)} onEnded={() => setDemoPlaying(false)} aria-label={t("Geek Mind real-world project demonstration")}><source src="./media/geek-mind-demo.mp4" type="video/mp4" />{t("Your browser does not support video.")} <a href="./media/geek-mind-demo.mp4">{t("Download the demonstration.")}</a></video><figcaption>{t("03 / Geek Mind project demonstration")}</figcaption></figure></div></section>

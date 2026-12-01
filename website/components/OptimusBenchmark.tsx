@@ -8,7 +8,7 @@ const repo = 'https://github.com/awesomeNabi/Geek-Mind';
 const upstream = 'https://github.com/iLearn-Lab/NeurIPS24-Optimus-1';
 const flow = [
   ['Observe', 'Inventory, equipment, life and location become text context.'],
-  ['Decide', 'MAGIC calls DeepSeek to choose one bounded skill.'],
+  ['Decide', 'Geek Mind calls DeepSeek to choose one bounded skill.'],
   ['Execute', 'STEVE-1 controls movement; native helpers craft, smelt and equip.'],
   ['Check', 'Inventory changes determine success and feed the next decision.'],
 ];
@@ -29,7 +29,7 @@ export default function OptimusBenchmark() {
         <a href={upstream} target="_blank" rel="noopener noreferrer" className="inline-link">{t("Official benchmark")}<ArrowUpRight size={15} />
         </a>
       </div>
-      <p className="section-intro">{t("From gathering wood to crafting tools, MAGIC chooses the next skill from the observed game state. STEVE-1 turns short instructions and first-person images into controls; Optimus helpers handle the crafting interface.")}</p>
+      <p className="section-intro">{t("From gathering wood to crafting tools, Geek Mind chooses the next skill from the observed game state. STEVE-1 turns short instructions and first-person images into controls; Optimus helpers handle the crafting interface.")}</p>
 
       <div className="benchmark-results">
         <div className="benchmark-score">
@@ -58,7 +58,7 @@ export default function OptimusBenchmark() {
         </div>
       </div>
 
-      <ol className="benchmark-flow" aria-label={t("MAGIC to Optimus decision loop")}>
+      <ol className="benchmark-flow" aria-label={t("Geek Mind to Optimus decision loop")}>
         {flow.map(([title, description], index) => (
           <li key={title}>
             <div><span>0{index + 1}</span>{index < flow.length - 1 && <ArrowRight size={16} aria-hidden="true" />}</div>
@@ -80,7 +80,7 @@ export default function OptimusBenchmark() {
           <img
             id="optimus-replay-image"
             src={`./media/${playing ? replay.gif : replay.poster}`}
-            alt={t("MAGIC in Minecraft: gather logs, craft planks, a crafting table and sticks, then complete a wooden shovel.")}
+            alt={t("Geek Mind in Minecraft: gather logs, craft planks, a crafting table and sticks, then complete a wooden shovel.")}
             width={replay.width}
             height={replay.height}
             loading="lazy"

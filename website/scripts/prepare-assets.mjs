@@ -11,6 +11,10 @@ const files = [
   ['geek-mind-architecture.svg', 'geek-mind-architecture.svg'],
   ['geek-mind-architecture.png', 'geek-mind-architecture.png'],
   ['geek-mind-architecture.pdf', 'geek-mind-architecture.pdf'],
+  ...['flow.mp4', 'flow.jpg', 'en.vtt', 'zh.vtt'].map(suffix => {
+    const filename = `geek-mind-architecture-${suffix}`;
+    return [filename, filename];
+  }),
   ['geek-mind-demo.mp4', 'geek-mind-demo.mp4'],
   ['geek-mind-demo-cover.jpg', 'geek-mind-demo-cover.jpg'],
   ['geek-mind-frontend-demo.gif', 'geek-mind-frontend-demo.gif'],
