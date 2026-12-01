@@ -28,6 +28,11 @@ const files = [
   ['microduck-recovery-plan-poster.png', 'microduck-recovery-plan-poster.png'],
   ['microduck-recovery-rerun.gif', 'microduck-recovery-rerun.gif'],
   ['microduck-recovery-rerun-poster.png', 'microduck-recovery-rerun-poster.png'],
+  ...['reel', 'franka', 'yam', 'piper'].flatMap(id => ['mp4', 'jpg'].map(ext => {
+    const filename = `roboverse-${id}.${ext}`;
+    return [filename, filename];
+  })),
+  ['roboverse-evidence.json', 'roboverse-evidence.json'],
   ['architecture-src/unitree-go2.png', 'unitree-go2.png'],
   ['architecture-src/arx-x5.png', 'arx-x5.png'],
   ['architecture-src/ATTRIBUTION.md', 'ATTRIBUTION.md'],

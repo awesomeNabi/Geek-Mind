@@ -1,0 +1,495 @@
+{
+  "harness_revision": "803b9f1c919d73147f04573b96e51b9bf299196d",
+  "batch_schema_sha256": "d07583683768a501e663eb7e60d6b093c6574a48e7fb080cccc3104391c8bd23",
+  "simulator": "RoboVerse / MuJoCo",
+  "simulator_versions": {
+    "roboverse_revision": "157e5feec8c0fa2fea4ef1fdf5b49e4aab53c186",
+    "mujoco_version": "3.3.7"
+  },
+  "policy": "scripted_rgbd_reference",
+  "goal": "Lift the red cube at least 10 cm.",
+  "capture_method": "Native MuJoCo state replay with fixed workcell viewing camera",
+  "reel_edit": "Match cut followed by comparison aligned to recorded action phase boundaries",
+  "runs": [
+    {
+      "id": "franka",
+      "robot": "Franka Panda",
+      "scene": "Assembly bench",
+      "geometry_preset": "assembly",
+      "seed": 1,
+      "run_id": "b8573b50-de74-4a3d-b7af-0c216fdbc510",
+      "native_steps": 263,
+      "stage_receipts": 6,
+      "executed_stages": [
+        "move_tcp",
+        "observe",
+        "move_tcp",
+        "set_gripper",
+        "move_tcp",
+        "hold_position"
+      ],
+      "verifier": {
+        "checker": "PositionShiftChecker",
+        "threshold_m": 0.1,
+        "lift_m": 0.13407118618488312,
+        "success": true
+      },
+      "capture": {
+        "source_dimensions_px": [
+          1152,
+          720
+        ],
+        "source_fps": 30.0,
+        "source_frame_count": 150,
+        "source_sha256": "a7e8406cf5a672d377bb4d7e7cef6d074605bc20389d96ce0edc0d4e82fa3fd0",
+        "native_control_interval_s": 0.015,
+        "markers": [
+          {
+            "phase": "episode",
+            "boundary": "start",
+            "tick": 0,
+            "frame": 12
+          },
+          {
+            "phase": "approach",
+            "boundary": "start",
+            "tick": 0,
+            "frame": 12
+          },
+          {
+            "phase": "approach",
+            "boundary": "end",
+            "tick": 36,
+            "frame": 28
+          },
+          {
+            "phase": "descend",
+            "boundary": "start",
+            "tick": 36,
+            "frame": 28
+          },
+          {
+            "phase": "descend",
+            "boundary": "end",
+            "tick": 101,
+            "frame": 57
+          },
+          {
+            "phase": "grasp",
+            "boundary": "start",
+            "tick": 101,
+            "frame": 57
+          },
+          {
+            "phase": "grasp",
+            "boundary": "end",
+            "tick": 155,
+            "frame": 82
+          },
+          {
+            "phase": "lift",
+            "boundary": "start",
+            "tick": 155,
+            "frame": 82
+          },
+          {
+            "phase": "lift",
+            "boundary": "end",
+            "tick": 229,
+            "frame": 115
+          },
+          {
+            "phase": "episode",
+            "boundary": "end",
+            "tick": 263,
+            "frame": 130
+          }
+        ]
+      }
+    },
+    {
+      "id": "yam",
+      "robot": "I2RT YAM",
+      "scene": "Sorting station",
+      "geometry_preset": "sorting",
+      "seed": 0,
+      "run_id": "c6a57045-58f9-4d2f-88c1-b1f244acbe69",
+      "native_steps": 208,
+      "stage_receipts": 6,
+      "executed_stages": [
+        "move_tcp",
+        "observe",
+        "move_tcp",
+        "set_gripper",
+        "move_tcp",
+        "hold_position"
+      ],
+      "verifier": {
+        "checker": "PositionShiftChecker",
+        "threshold_m": 0.1,
+        "lift_m": 0.12162132561206818,
+        "success": true
+      },
+      "capture": {
+        "source_dimensions_px": [
+          1152,
+          720
+        ],
+        "source_fps": 30.0,
+        "source_frame_count": 125,
+        "source_sha256": "288010591e8b37fa32b5c56e868d09bb5a690b986646120d704b2860dcdca76b",
+        "native_control_interval_s": 0.015,
+        "markers": [
+          {
+            "phase": "episode",
+            "boundary": "start",
+            "tick": 0,
+            "frame": 12
+          },
+          {
+            "phase": "approach",
+            "boundary": "start",
+            "tick": 0,
+            "frame": 12
+          },
+          {
+            "phase": "approach",
+            "boundary": "end",
+            "tick": 33,
+            "frame": 27
+          },
+          {
+            "phase": "descend",
+            "boundary": "start",
+            "tick": 33,
+            "frame": 27
+          },
+          {
+            "phase": "descend",
+            "boundary": "end",
+            "tick": 72,
+            "frame": 44
+          },
+          {
+            "phase": "grasp",
+            "boundary": "start",
+            "tick": 72,
+            "frame": 44
+          },
+          {
+            "phase": "grasp",
+            "boundary": "end",
+            "tick": 126,
+            "frame": 69
+          },
+          {
+            "phase": "lift",
+            "boundary": "start",
+            "tick": 126,
+            "frame": 69
+          },
+          {
+            "phase": "lift",
+            "boundary": "end",
+            "tick": 174,
+            "frame": 90
+          },
+          {
+            "phase": "episode",
+            "boundary": "end",
+            "tick": 208,
+            "frame": 106
+          }
+        ]
+      }
+    },
+    {
+      "id": "piper",
+      "robot": "AgileX PiPER",
+      "scene": "Inspection cell",
+      "geometry_preset": "inspection",
+      "seed": 1,
+      "run_id": "9c6176c0-d5bb-44bf-8b9b-73de4bb1a048",
+      "native_steps": 195,
+      "stage_receipts": 6,
+      "executed_stages": [
+        "move_tcp",
+        "observe",
+        "move_tcp",
+        "set_gripper",
+        "move_tcp",
+        "hold_position"
+      ],
+      "verifier": {
+        "checker": "PositionShiftChecker",
+        "threshold_m": 0.1,
+        "lift_m": 0.1314578354358673,
+        "success": true
+      },
+      "capture": {
+        "source_dimensions_px": [
+          1152,
+          720
+        ],
+        "source_fps": 30.0,
+        "source_frame_count": 119,
+        "source_sha256": "3ea6919b9442502dd6db4d8a27c68c47cd153e4dc2e318631ca3509ba8a9ee75",
+        "native_control_interval_s": 0.015,
+        "markers": [
+          {
+            "phase": "episode",
+            "boundary": "start",
+            "tick": 0,
+            "frame": 12
+          },
+          {
+            "phase": "approach",
+            "boundary": "start",
+            "tick": 0,
+            "frame": 12
+          },
+          {
+            "phase": "approach",
+            "boundary": "end",
+            "tick": 21,
+            "frame": 21
+          },
+          {
+            "phase": "descend",
+            "boundary": "start",
+            "tick": 21,
+            "frame": 21
+          },
+          {
+            "phase": "descend",
+            "boundary": "end",
+            "tick": 60,
+            "frame": 39
+          },
+          {
+            "phase": "grasp",
+            "boundary": "start",
+            "tick": 60,
+            "frame": 39
+          },
+          {
+            "phase": "grasp",
+            "boundary": "end",
+            "tick": 114,
+            "frame": 63
+          },
+          {
+            "phase": "lift",
+            "boundary": "start",
+            "tick": 114,
+            "frame": 63
+          },
+          {
+            "phase": "lift",
+            "boundary": "end",
+            "tick": 161,
+            "frame": 84
+          },
+          {
+            "phase": "episode",
+            "boundary": "end",
+            "tick": 195,
+            "frame": 100
+          }
+        ]
+      }
+    }
+  ],
+  "journal_example": {
+    "run_id": "b8573b50-de74-4a3d-b7af-0c216fdbc510",
+    "checkpoint": {
+      "input": {
+        "name": "execute_arm_batch",
+        "arguments": {
+          "observation_id": "franka-frame:0",
+          "stages": [
+            {
+              "tool": "move_tcp",
+              "arguments": {
+                "position_m": [
+                  0.321,
+                  0.0621,
+                  0.1303
+                ],
+                "quaternion_xyzw": [
+                  0.7071067811865476,
+                  0.7071067811865476,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tool": "observe",
+              "arguments": {}
+            },
+            {
+              "tool": "move_tcp",
+              "arguments": {
+                "position_m": [
+                  0.321,
+                  0.0621,
+                  0.022300000000000004
+                ],
+                "quaternion_xyzw": [
+                  0.7071067811865476,
+                  0.7071067811865476,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "batch_status": "awaiting_observation",
+        "observation_id": "franka-frame:2",
+        "control_steps": 36,
+        "stages": [
+          {
+            "tool": "move_tcp",
+            "status": "completed",
+            "effect": "known",
+            "env_steps": 36,
+            "requested_position_m": [
+              0.321,
+              0.0621,
+              0.1303
+            ],
+            "measured_position_m": [
+              0.316117,
+              0.061912,
+              0.130248
+            ],
+            "position_error_m": 0.004886894412610145
+          },
+          {
+            "tool": "observe",
+            "status": "completed",
+            "effect": "known",
+            "env_steps": 0
+          }
+        ],
+        "remaining_stages": [
+          "move_tcp"
+        ]
+      }
+    },
+    "continuation": {
+      "input": {
+        "name": "execute_arm_batch",
+        "arguments": {
+          "observation_id": "franka-frame:2",
+          "stages": [
+            {
+              "tool": "move_tcp",
+              "arguments": {
+                "position_m": [
+                  0.3208,
+                  0.0619,
+                  0.022300000000000004
+                ],
+                "quaternion_xyzw": [
+                  0.7071067811865476,
+                  0.7071067811865476,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tool": "set_gripper",
+              "arguments": {
+                "opened": false
+              }
+            },
+            {
+              "tool": "move_tcp",
+              "arguments": {
+                "position_m": [
+                  0.3208,
+                  0.0619,
+                  0.1553
+                ],
+                "quaternion_xyzw": [
+                  0.7071067811865476,
+                  0.7071067811865476,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "tool": "hold_position",
+              "arguments": {
+                "seconds": 0.5
+              }
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "batch_status": "completed",
+        "observation_id": "franka-frame:6",
+        "control_steps": 227,
+        "stages": [
+          {
+            "tool": "move_tcp",
+            "status": "completed",
+            "effect": "known",
+            "env_steps": 65,
+            "requested_position_m": [
+              0.3208,
+              0.0619,
+              0.022300000000000004
+            ],
+            "measured_position_m": [
+              0.316162,
+              0.060958,
+              0.020749
+            ],
+            "position_error_m": 0.004980362336216089
+          },
+          {
+            "tool": "set_gripper",
+            "status": "completed",
+            "effect": "known",
+            "env_steps": 54,
+            "gripper_width_m": 0.037604016635315984,
+            "requested_opened": false
+          },
+          {
+            "tool": "move_tcp",
+            "status": "completed",
+            "effect": "known",
+            "env_steps": 74,
+            "requested_position_m": [
+              0.3208,
+              0.0619,
+              0.1553
+            ],
+            "measured_position_m": [
+              0.325246,
+              0.062517,
+              0.156791
+            ],
+            "position_error_m": 0.004729765956154714
+          },
+          {
+            "tool": "hold_position",
+            "status": "completed",
+            "effect": "known",
+            "env_steps": 34
+          }
+        ],
+        "remaining_stages": []
+      }
+    }
+  }
+}
