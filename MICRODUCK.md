@@ -132,7 +132,7 @@ These are checks of this integration on one prepared server, not a benchmark suc
 - **Simulation only.** Physical hardware, all-room route coverage, object recognition, and successful grasping, kicking, or rolling tasks have not been validated.
 - **Cancellation depends on the action.** Walking and navigation cancellation were checked. Learned skills use upstream Trigger services that cannot be interrupted mid-motion; `/stop` blocks subsequent actions and waits for the current skill to finish.
 - **Receipts have specific meanings.** `look` confirms command dispatch, not a measured final head pose. `snapshot` confirms image capture, not semantic scene understanding.
-- **The website is a showcase.** Its GIF is a recorded simulation; the terminal example is illustrative. Live control and observation require the integration workspace and running simulator.
+- **Simulation recording.** The GIF shows a recorded simulation. The terminal example illustrates the workflow. Live control and observation require the integration workspace and a running simulator.
 
 ## References
 
@@ -140,4 +140,4 @@ These are checks of this integration on one prepared server, not a benchmark suc
 - [Microduck ROS 2 simulation](https://github.com/Arjunros/microduck_ros2)
 - [Pollen Robotics Microduck RL](https://github.com/pollen-robotics/microduck_rl)
 - [Public validation summary](./docs/assets/microduck-validation.json)
-- [Microduck on the project website](https://awesomenabi.github.io/Geek-Mind/#microduck)
+- [Recorded planning and recovery evidence](./docs/assets/microduck-recovery-case.json)
