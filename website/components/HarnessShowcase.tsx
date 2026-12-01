@@ -76,7 +76,8 @@ function Replay({ clip }: { clip: typeof clips[number] }) {
 export default function HarnessShowcase() {
   const { t } = useLanguage();
 
-  return <div className="harness-showcase">
+  return <section className="harness-showcase" aria-labelledby="harness-simulation-title">
+    <h3 id="harness-simulation-title" className="embodiment-subsection-title">{t('One schema, three robots')}</h3>
     <p className="section-intro">{t('Three robot arms share the same goal of picking up a cube and lifting it at least 10 cm. The agent uses one action schema. Each binding translates those actions to the robot and scene it controls.')}</p>
     <Tabs defaultValue="reel" className="harness-screening">
       <TabsList variant="line" className="harness-clip-tabs" aria-label={t('RoboVerse replays')}>
@@ -91,7 +92,7 @@ export default function HarnessShowcase() {
       <a href="./media/roboverse-evidence.json" target="_blank" rel="noopener noreferrer">{t('Run evidence')}<ArrowUpRight size={14} /></a>
     </div>
 
-    <h3 className="harness-mechanism-title">{t('How one action reaches three robots')}</h3>
+    <h4 className="harness-mechanism-title">{t('How one action reaches three robots')}</h4>
     <Tabs defaultValue="schema" className="harness-mechanism">
       <TabsList variant="line" className="harness-layer-tabs" aria-label={t('Harness layers')}>
         {layers.map(({ icon: Icon, ...layer }) => <TabsTrigger value={layer.id} key={layer.id}>
@@ -100,7 +101,7 @@ export default function HarnessShowcase() {
       </TabsList>
       {layers.map(layer => <TabsContent value={layer.id} key={layer.id} className="harness-layer-panel">
         <div>
-          <h4>{t(layer.title)}</h4>
+          <h5>{t(layer.title)}</h5>
           <p>{t(layer.description)}</p>
           <a className="inline-link" href={`${source}/${layer.file}`} target="_blank" rel="noopener noreferrer">{t(layer.link)}<ArrowUpRight size={14} /></a>
         </div>
@@ -111,10 +112,10 @@ export default function HarnessShowcase() {
     <aside className="harness-engine" aria-labelledby="harness-engine-title">
       <ArrowDownRight size={22} aria-hidden="true" />
       <div>
-        <h3 id="harness-engine-title">{t('The same contract across simulators')}</h3>
+        <h4 id="harness-engine-title">{t('The same contract across simulators')}</h4>
         <p>{t('In a separate check, RoboVerse MuJoCo joint-position control and LIBERO-Agent metric OSC compiled the same batch schema for their shared actions. The native verifiers passed a cube lift in RoboVerse and a soup-can placement in LIBERO.')}</p>
         <a className="inline-link" href={harness} target="_blank" rel="noopener noreferrer">{t('Harness source')}<ArrowUpRight size={14} /></a>
       </div>
     </aside>
-  </div>;
+  </section>;
 }

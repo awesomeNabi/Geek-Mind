@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LanguageSwitch, useLanguage } from '@/lib/i18n';
 
 const repo = 'https://github.com/awesomeNabi/Geek-Mind';
-const sections = [['harness', 'Cross-embodiment execution.'], ['overview', 'One runtime.'], ['closed-loop', 'Perception to action.'], ['architecture', 'Architecture.'], ['embodiments', 'Multiple embodiments.'], ['demonstration', 'In the real world.'], ['microduck', 'Microduck in simulation.'], ['benchmarks', 'Long-horizon benchmarks.'], ['resources', 'Explore the project.']];
+const sections = [['harness', 'Cross-embodiment execution.'], ['overview', 'One runtime.'], ['closed-loop', 'Perception to action.'], ['architecture', 'Architecture.'], ['demonstration', 'In the real world.'], ['microduck', 'Microduck in simulation.'], ['benchmarks', 'Long-horizon benchmarks.'], ['resources', 'Explore the project.']];
 const stages = [
   ['Observe', 'Voice · text · vision', 'Collect the instruction, the scene, and live robot state.'],
   ['Fuse', 'Language-aligned context', 'Bring observations, memory, and available tools into one context.'],
@@ -62,8 +62,34 @@ export default function Home() {
         <div className="hero-rule"><span>{t("A SHARED MIND. A PHYSICAL WORLD.")}</span><a href="#harness" aria-label={t("Read about cross-embodiment execution")}><ArrowDown size={19} /></a></div>
       </section>
       <section id="harness" className="content-section" aria-labelledby="harness-title">
-        <Heading number="01" title={t("One schema, three robots")} id="harness" />
+        <Heading number="01" title={t("Different bodies. The same task loop")} id="harness" />
         <HarnessShowcase />
+        <section id="embodiments" className="embodiment-hardware" aria-labelledby="embodiments-title">
+          <h3 id="embodiments-title" className="embodiment-subsection-title">{t("Hardware deployment profiles")}</h3>
+          <p className="section-intro">{t("Configuration-driven providers and connectors adapt the runtime to each platform. Select a deployment profile to explore its role.")}</p>
+          <Tabs defaultValue="go2" className="embodiment-tabs">
+            <TabsList variant="line" className="profile-tabs" aria-label={t("Deployment profiles")}>
+              {profiles.map(profile => <TabsTrigger value={profile.id} key={profile.id}>{t(profile.label)}</TabsTrigger>)}
+            </TabsList>
+            {profiles.map(profile => {
+              const combined = profile.id === 'combined';
+              return <TabsContent value={profile.id} key={profile.id} className="profile-panel">
+                <div className={combined ? 'hardware-visual combined' : 'hardware-visual'}>
+                  <span className="hardware-label">{t(profile.kind)}</span>
+                  <img src={`./media/${profile.image}`} alt={t(profile.alt)} width={combined ? 5712 : 600} height={combined ? 4284 : 600} loading="lazy" />
+                  <span className="hardware-index">{profile.id === 'go2' ? 'E—01' : profile.id === 'arx' ? 'E—02' : 'Go2 + PiPER'}</span>
+                </div>
+                <div className="profile-copy">
+                  <h4>{t(profile.title)}</h4>
+                  <p>{t(profile.description)}</p>
+                  <ul className="capability-list">{profile.tags.map(tag => <li key={tag}><Check size={15} />{t(tag)}</li>)}</ul>
+                  <a href={`${repo}/blob/main/${profile.doc}`} target="_blank" rel="noopener noreferrer" className="inline-link">{t("Deployment guide")} <ArrowUpRight size={16} /></a>
+                  <p className="profile-note">{t(profile.note)}</p>
+                </div>
+              </TabsContent>;
+            })}
+          </Tabs>
+        </section>
       </section>
       <section id="overview" className="content-section" aria-labelledby="overview-title">
         <Heading number="02" title={t("One runtime, from intent to action")} id="overview" />
@@ -85,14 +111,13 @@ export default function Home() {
         <Heading number="04" title={t("A shared mind, a layered system")} id="architecture" />
         <ArchitectureFilm />
       </section>
-      <section id="embodiments" className="content-section" aria-labelledby="embodiments-title"><Heading number="05" title={t("Different bodies. The same task loop")} id="embodiments" /><p className="section-intro">{t("Configuration-driven providers and connectors adapt the runtime to each platform. Select a deployment profile to explore its role.")}</p><Tabs defaultValue="go2" className="embodiment-tabs"><TabsList variant="line" className="profile-tabs" aria-label={t("Deployment profiles")}>{profiles.map(p => <TabsTrigger value={p.id} key={p.id}>{t(p.label)}</TabsTrigger>)}</TabsList>{profiles.map(p => <TabsContent value={p.id} key={p.id} className="profile-panel"><div className={`hardware-visual ${p.id === 'combined' ? 'combined' : ''}`}><span className="hardware-label">{t(p.kind)}</span><img src={`./media/${p.image}`} alt={t(p.alt)} width={p.id === 'combined' ? 5712 : 600} height={p.id === 'combined' ? 4284 : 600} loading="lazy" /><span className="hardware-index">{p.id === 'go2' ? 'E—01' : p.id === 'arx' ? 'E—02' : 'Go2 + PiPER'}</span></div><div className="profile-copy"><span className="eyebrow">{t(p.kind)}</span><h3>{t(p.title)}</h3><p>{t(p.description)}</p><ul className="capability-list">{p.tags.map(tag => <li key={tag}><Check size={15} />{t(tag)}</li>)}</ul><a href={`${repo}/blob/main/${p.doc}`} target="_blank" rel="noopener noreferrer" className="inline-link">{t("Deployment guide")} <ArrowUpRight size={16} /></a><p className="profile-note">{t(p.note)}</p></div></TabsContent>)}</Tabs></section>
-      <section id="demonstration" className="content-section" aria-labelledby="demonstration-title"><Heading number="06" title={t("Out of the interface. Into the world")} id="demonstration" /><div className="demo-layout"><div className="demo-copy"><span className="eyebrow">{t("PROJECT DEMONSTRATION")}</span><h3>{t("From a request")}<br />{t("to a real-world task.")}</h3><p>{t("See Geek Mind in a physical environment, bringing the runtime’s perception, planning, and execution path together.")}</p><button className="watch-button" onClick={() => { if (demoPlaying) demoRef.current?.pause(); else void demoRef.current?.play().catch(() => {}); }}>{demoPlaying ? <Pause size={17} /> : <Play size={17} />}{t(demoPlaying ? 'Pause demonstration' : 'Watch demonstration')}<ArrowRight size={17} /></button><p className="demo-note">{t("Original project video · Chinese narration")}</p></div><figure className="demo-video"><video ref={demoRef} controls playsInline preload="none" poster="./media/geek-mind-demo-cover.jpg" onPlay={() => setDemoPlaying(true)} onPause={() => setDemoPlaying(false)} onEnded={() => setDemoPlaying(false)} aria-label={t("Geek Mind real-world project demonstration")}><source src="./media/geek-mind-demo.mp4" type="video/mp4" />{t("Your browser does not support video.")} <a href="./media/geek-mind-demo.mp4">{t("Download the demonstration.")}</a></video><figcaption>{t("03 / Geek Mind project demonstration")}</figcaption></figure></div></section>
+      <section id="demonstration" className="content-section" aria-labelledby="demonstration-title"><Heading number="05" title={t("Out of the interface. Into the world")} id="demonstration" /><div className="demo-layout"><div className="demo-copy"><span className="eyebrow">{t("PROJECT DEMONSTRATION")}</span><h3>{t("From a request")}<br />{t("to a real-world task.")}</h3><p>{t("See Geek Mind in a physical environment, bringing the runtime’s perception, planning, and execution path together.")}</p><button className="watch-button" onClick={() => { if (demoPlaying) demoRef.current?.pause(); else void demoRef.current?.play().catch(() => {}); }}>{demoPlaying ? <Pause size={17} /> : <Play size={17} />}{t(demoPlaying ? 'Pause demonstration' : 'Watch demonstration')}<ArrowRight size={17} /></button><p className="demo-note">{t("Original project video · Chinese narration")}</p></div><figure className="demo-video"><video ref={demoRef} controls playsInline preload="none" poster="./media/geek-mind-demo-cover.jpg" onPlay={() => setDemoPlaying(true)} onPause={() => setDemoPlaying(false)} onEnded={() => setDemoPlaying(false)} aria-label={t("Geek Mind real-world project demonstration")}><source src="./media/geek-mind-demo.mp4" type="video/mp4" />{t("Your browser does not support video.")} <a href="./media/geek-mind-demo.mp4">{t("Download the demonstration.")}</a></video><figcaption>{t("03 / Geek Mind project demonstration")}</figcaption></figure></div></section>
       <section id="microduck" className="content-section" aria-labelledby="microduck-title">
-        <Heading number="07" title={t("A small robot. The same task loop")} id="microduck" />
+        <Heading number="06" title={t("A small robot. The same task loop")} id="microduck" />
         <MicroduckSimulation />
       </section>
       <section id="benchmarks" className="content-section" aria-labelledby="benchmarks-title">
-        <Heading number="08" title={t("Measured in long-horizon benchmarks")} id="benchmarks" />
+        <Heading number="07" title={t("Measured in long-horizon benchmarks")} id="benchmarks" />
         <p className="section-intro">{t("Beyond physical robots, the shared Cortex loop connects to")} <strong>{t("Optimus-1 / Minecraft")}</strong> {t("and")} <strong>{t("StarDojo / Stardew Valley")}</strong>{t(". Each integration turns observed state into structured skills and checks the resulting game state against the task goal.")}</p>
         <OptimusBenchmark />
         <article id="stardojo" className="benchmark-block" aria-labelledby="stardojo-title">
@@ -102,7 +127,7 @@ export default function Home() {
           <ul className="capability-list"><li><Check size={15} />{t("9 native atomic skills")}</li><li><Check size={15} />{t("Relative-coordinate move")}</li><li><Check size={15} />{t("Two-action batching")}</li><li><Check size={15} />{t("Finish-evidence verifier")}</li><li><Check size={15} />{t("Official evaluator scoring")}</li></ul><a href={`${repo}/blob/main/STARDOJO.md`} target="_blank" rel="noopener noreferrer" className="inline-link">{t("StarDojo integration guide")} <ArrowUpRight size={16} /></a>
         </article>
       </section>
-      <section id="resources" className="content-section resources" aria-labelledby="resources-title"><Heading number="09" title={t("Explore the project")} id="resources" /><div className="resource-grid"><a href={repo} target="_blank" rel="noopener noreferrer"><Github size={22} /><h3>{t("Source & documentation")}</h3><p>{t("Runtime, configurations, deployment guides, and project media.")}</p><span>{t("View on GitHub")} <ArrowUpRight size={18} /></span></a><a href="https://cn.chinadaily.com.cn/a/202608/04/WS6a718c1aa310d709c2fc1665.html" target="_blank" rel="noopener noreferrer"><span className="press-mark">{t("China Daily")}</span><h3>{t("Geek Mind at APEC Digital Week")}</h3><p>{t("Project coverage from China Daily.")}</p><span>{t("Read the coverage")} <ArrowUpRight size={18} /></span></a></div><div className="clone-row"><code>git clone https://github.com/awesomeNabi/Geek-Mind.git</code><button onClick={copyClone} aria-label={t(copied ? 'Clone command copied' : 'Copy clone command')}>{copied ? <Check size={17} /> : <Copy size={17} />}<span>{t(copied ? 'Copied' : 'Copy')}</span></button></div><span className="copy-feedback" role="status">{t(copyError ? 'Select the command above to copy it manually.' : copied ? 'Clone command copied to clipboard.' : '')}</span><p className="deployment-note">{t("Real-robot deployment is hardware-specific. Follow the matching guide, supervise operation, and keep a working emergency stop available.")}</p></section>
+      <section id="resources" className="content-section resources" aria-labelledby="resources-title"><Heading number="08" title={t("Explore the project")} id="resources" /><div className="resource-grid"><a href={repo} target="_blank" rel="noopener noreferrer"><Github size={22} /><h3>{t("Source & documentation")}</h3><p>{t("Runtime, configurations, deployment guides, and project media.")}</p><span>{t("View on GitHub")} <ArrowUpRight size={18} /></span></a><a href="https://cn.chinadaily.com.cn/a/202608/04/WS6a718c1aa310d709c2fc1665.html" target="_blank" rel="noopener noreferrer"><span className="press-mark">{t("China Daily")}</span><h3>{t("Geek Mind at APEC Digital Week")}</h3><p>{t("Project coverage from China Daily.")}</p><span>{t("Read the coverage")} <ArrowUpRight size={18} /></span></a></div><div className="clone-row"><code>git clone https://github.com/awesomeNabi/Geek-Mind.git</code><button onClick={copyClone} aria-label={t(copied ? 'Clone command copied' : 'Copy clone command')}>{copied ? <Check size={17} /> : <Copy size={17} />}<span>{t(copied ? 'Copied' : 'Copy')}</span></button></div><span className="copy-feedback" role="status">{t(copyError ? 'Select the command above to copy it manually.' : copied ? 'Clone command copied to clipboard.' : '')}</span><p className="deployment-note">{t("Real-robot deployment is hardware-specific. Follow the matching guide, supervise operation, and keep a working emergency stop available.")}</p></section>
       <footer><div className="footer-main"><a href="#top" className="wordmark">Geek Mind<span>↗</span></a><span>{t("One Agent Runtime · Multiple Embodiments")}</span><a href="#top" className="back-top">{t("Back to top")} <ChevronUp size={16} /></a></div><div className="footer-notes"><p>{t("Combined embodiment photo: supplied by the project owner (Go2 + AgileX PiPER).")}</p><p>{t("Content & project media:")} <a href={repo} target="_blank" rel="noopener noreferrer">{t("Geek-Mind repository")}</a>{t(". Hardware imagery:")} <a href="https://shop.unitree.com/products/unitree-go2" target="_blank" rel="noopener noreferrer">{t("Unitree Robotics")}</a> & <a href="https://tidybot2.github.io/docs/bom/" target="_blank" rel="noopener noreferrer">TidyBot++</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>{t("; cropped in source).")}</p><p>{t("Page design inspired by")} <a href="https://robbyant-research.github.io/Zero-WAM/" target="_blank" rel="noopener noreferrer">Zero-WAM</a>.</p></div></footer>
     </main>
   </>;

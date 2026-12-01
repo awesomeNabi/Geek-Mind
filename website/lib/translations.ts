@@ -131,6 +131,7 @@ export const chinese: Record<string, string> = {
   'Execution gateway': '执行网关',
   'Arm runs and final verification': '机械臂运行与终态验证',
   'Different bodies. The same task loop': '不同机体，同一任务闭环',
+  'Hardware deployment profiles': '硬件部署配置',
   'Configuration-driven providers and connectors adapt the runtime to each platform. Select a deployment profile to explore its role.': '通过配置驱动的 Provider 与 Connector，运行时适配不同平台。选择部署配置，了解各形态的能力。',
   'Deployment profiles': '部署配置',
   'Deployment guide': '部署指南',
