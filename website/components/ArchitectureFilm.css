@@ -26,24 +26,23 @@
 
 .architecture-play {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  bottom: clamp(12px, 8%, 56px);
+  left: 7%;
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 48px;
   padding: 10px 16px;
-  border: 1px solid #cbe6cf;
+  border: 1px solid #fbf1dc;
   border-radius: 999px;
-  color: #f2faf3;
-  background: #193526f5;
-  box-shadow: 0 4px 16px #091610a6;
+  color: #f6efde;
+  background: #383e2f;
+  box-shadow: 0 2px 14px #3a302c45;
   font-size: 13px;
   white-space: nowrap;
 }
 
-.architecture-play:hover { background: #366446; }
+.architecture-play:hover { background: #505941; }
 .architecture-film :is(a, button):focus-visible { outline-color: #91b997; }
 
 .architecture-film figcaption {

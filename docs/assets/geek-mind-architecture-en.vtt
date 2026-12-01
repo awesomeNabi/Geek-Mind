@@ -1,43 +1,34 @@
 WEBVTT
 
-00:00.000 --> 00:03.950 line:88%
-A text request or voice transcript supplies the goal.
+00:00.450 --> 00:02.800 line:89%
+The task request sets a goal.
 
-00:04.000 --> 00:07.950 line:88%
-Calibrated RGB-D and live robot state become structured context for the planner.
+00:02.850 --> 00:05.850 line:89%
+Calibrated RGB-D and live robot state give the planner context.
 
-00:08.000 --> 00:11.550 line:88%
-The runtime validates and commits a plan revision to SQLite before dispatch.
+00:06.200 --> 00:10.200 line:89%
+The runtime checks the plan and commits a revision to SQLite before dispatch.
 
-00:11.600 --> 00:16.950 line:88%
-DAG dependencies release eligible nodes in order. Progress and action receipts stay in the journal.
+00:10.250 --> 00:14.900 line:89%
+The persisted DAG releases nodes as their dependencies are satisfied.
 
-00:17.000 --> 00:21.450 line:88%
-The action schema describes allowed skills, the current observation and typed arguments.
+00:15.250 --> 00:19.550 line:89%
+One schema describes the allowed actions, observation ID, and argument types.
 
-00:21.500 --> 00:25.600 line:88%
-The gateway validates and records each command before sending it to the configured robot binding.
+00:19.600 --> 00:23.900 line:89%
+ArmPort maps the action to RoboVerse joint targets or LIBERO-Agent metric OSC.
 
-00:25.650 --> 00:27.950 line:88%
-Shared arm actions map to RoboVerse joint commands or LIBERO-Agent metric OSC.
+00:24.200 --> 00:27.600 line:89%
+The motion receipt compares the measured TCP with the commanded pose.
 
-00:28.000 --> 00:31.400 line:88%
-The action check compares measured motion with the commanded target.
+00:27.650 --> 00:31.900 line:89%
+An independent goal check can fail even when the motion passes.
 
-00:31.450 --> 00:34.550 line:88%
-On the DAG path, a registered node verifier can check fresh world state before advancing.
+00:32.200 --> 00:35.250 line:89%
+A known failure stops the batch. Confirmed work stays in the journal.
 
-00:34.600 --> 00:38.950 line:88%
-The independent goal check can still fail even when an individual motion passes.
+00:35.300 --> 00:37.950 line:89%
+For an unknown effect, query the original command ID before sending new motion.
 
-00:39.000 --> 00:42.850 line:88%
-After a known failure, confirmed steps remain complete. Refresh the observation.
-
-00:42.900 --> 00:46.300 line:88%
-If an effect is unknown, query the original command ID and hold new motion.
-
-00:46.350 --> 00:48.800 line:88%
-Retry the failed stage with an updated target, then continue the stages that never ran.
-
-00:48.850 --> 00:52.000 line:88%
-Finish once the independent evaluator passes and the verdict is recorded.
+00:38.000 --> 00:40.780 line:89%
+A fresh observation guides the retry. Check the goal again.

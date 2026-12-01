@@ -115,6 +115,7 @@ export const chinese: Record<string, string> = {
   'Configuration validation. Hardware preflight. Fresh inputs. Bounded execution. Result verification. Cancellation.': '配置校验、硬件预检、输入时效性、有界执行、结果验证与取消机制。',
   'A shared mind, a layered system': '共享智能，分层架构',
   'Architecture film': '架构动画',
+  'SVG film source': 'SVG 动画源码',
   'Geek Mind architecture animation': 'Geek Mind 架构动画',
   'Play architecture film': '播放架构动画',
   'From external inputs to verified action': '从外部输入到经过验证的动作',
