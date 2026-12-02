@@ -25,8 +25,8 @@ export default function EmbodimentScene({
   const dogShadow = useRef<SVGGElement>(null),
     rangerShadow = useRef<SVGGElement>(null),
     armShadow = useRef<SVGGElement>(null);
-  const elapsed = useRef(0),
-    visible = useRef(true);
+  const elapsed = useRef(0);
+  const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false),
     [reduced, setReduced] = useState(false),
     [stage, setStage] = useState(0);
@@ -38,15 +38,20 @@ export default function EmbodimentScene({
     const update = () => setReduced(query.matches);
     update();
     query.addEventListener("change", update);
+    let inViewport = false;
+    const updateVisibility = () => setVisible(inViewport && !document.hidden);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visible.current = entry.isIntersecting;
+        inViewport = entry.isIntersecting;
+        updateVisibility();
       },
       { threshold: 0.01 },
     );
     if (root.current) observer.observe(root.current);
+    document.addEventListener("visibilitychange", updateVisibility);
     return () => {
       query.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", updateVisibility);
       observer.disconnect();
     };
   }, []);
@@ -116,36 +121,22 @@ export default function EmbodimentScene({
       }
     };
     render(timeOverride ?? elapsed.current);
-    const resetClock = () => {
-      previous = 0;
-    };
-    document.addEventListener("visibilitychange", resetClock);
+    if (!visible || paused || reduced || timeOverride !== undefined) return;
     const tick = (now: number) => {
-      // Preserve source timing under slow frames; pause across backgrounding.
+      // Each resume starts a fresh frame clock from the saved animation time.
       const delta = previous ? (now - previous) / 1000 : 0;
       previous = now;
-      if (
-        !paused &&
-        !reduced &&
-        visible.current &&
-        !document.hidden &&
-        timeOverride === undefined
-      ) {
-        elapsed.current = (elapsed.current + delta) % ANIMATION.duration;
-        if (now - lastDraw >= 1000 / ANIMATION.fps) {
-          render(elapsed.current);
-          const interval = 1000 / ANIMATION.fps;
-          lastDraw = Number.isFinite(lastDraw) ? now - ((now - lastDraw) % interval) : now;
-        }
+      elapsed.current = (elapsed.current + delta) % ANIMATION.duration;
+      if (now - lastDraw >= 1000 / ANIMATION.fps) {
+        render(elapsed.current);
+        const interval = 1000 / ANIMATION.fps;
+        lastDraw = Number.isFinite(lastDraw) ? now - ((now - lastDraw) % interval) : now;
       }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", resetClock);
-    };
-  }, [paused, reduced, timeOverride, id, debug]);
+    return () => cancelAnimationFrame(frame);
+  }, [paused, reduced, visible, timeOverride, id, debug]);
   return (
     <figure
       className={`embodiment-scene${debug ? " embodiment-debug" : ""}`}
@@ -251,8 +242,10 @@ export default function EmbodimentScene({
         <button
           type="button"
           onClick={() => {
-            if (reduced) setReduced(false);
-            else setPaused(!paused);
+            if (reduced) {
+              setReduced(false);
+              setPaused(false);
+            } else setPaused(!paused);
           }}
           aria-label={t(paused || reduced ? "Play robot animation" : "Pause robot animation")}
           aria-pressed={paused || reduced}

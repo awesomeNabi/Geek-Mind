@@ -3,6 +3,9 @@ import { microduckChinese } from './microduck-translations';
 
 export const chinese: Record<string, string> = {
   ...microduckChinese,
+  'Cover': '封面',
+  'Chapter': '章节',
+  '{count} chapters': '全 {count} 章',
   'Robot trials': '机器人实验',
   'Runtime overview': '运行时概览',
   'Task loop': '任务闭环',
@@ -15,10 +18,6 @@ export const chinese: Record<string, string> = {
   'One runtime for many bodies.': '一个运行时，多种机器人本体。',
   'Follow a cube-lift task from a shared action schema to three robot arms. See how each arm moves and how the runtime checks the result.': '跟随三种机械臂完成同一个方块抬升任务，看一套动作接口如何驱动不同本体，以及运行时如何验证执行结果。',
   'Explore the robot trials': '查看机器人实验',
-  'Engraved schematic of a robot arm lifting a cube inside an optical instrument.': '圆形光学镜框中的机械臂版画，夹爪正抬起方块。',
-  'Manipulator study, grasp and lift': '机械臂图谱 · 抓取与抬升',
-  'Four embodiments in motion': '观看四种本体的运动演示',
-  'Loading animation…': '正在载入动画…',
   'Cross-embodiment demos': '跨本体演示',
   'Cross-embodiment execution.': '跨本体执行。',
   'Read about cross-embodiment execution': '阅读跨本体执行介绍',

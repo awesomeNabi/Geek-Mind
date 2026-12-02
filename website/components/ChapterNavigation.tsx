@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { List, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { LanguageSwitch, useLanguage } from '@/lib/i18n';
+import './ChapterNavigation.css';
 
 export const chapters = [
   ['harness', 'Robot trials'],
@@ -12,6 +13,8 @@ export const chapters = [
   ['resources', 'Resources'],
 ] as const;
 
+const folio = (number: number) => String(number).padStart(2, '0');
+
 export function Wordmark() {
   return <span className="wordmark"><img src="./favicon.svg" alt="" width="30" height="30" />Geek Mind</span>;
 }
@@ -19,27 +22,55 @@ export function Wordmark() {
 export default function ChapterNavigation({ repo }: { repo: string }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('');
-  const menu = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const header = useRef<HTMLElement>(null);
+  const guide = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActive(entry.target.id);
+    const sections = chapters.map(([id]) => document.getElementById(id)!);
+    let frame = 0;
+
+    function locate() {
+      frame = 0;
+      // A chapter occupies the reading area once its opening is near the top.
+      // Allow room for font swaps and reflow after an anchor has been aligned.
+      const headerBottom = header.current?.getBoundingClientRect().bottom ?? 0;
+      const readableHeight = window.innerHeight - headerBottom;
+      const line = headerBottom + Math.min(96, Math.max(24, readableHeight * .12));
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let current = sections.length - 1;
+      if (!bottom) {
+        while (current >= 0 && sections[current].getBoundingClientRect().top > line) current--;
       }
-    }, { rootMargin: '-15% 0px -65% 0px' });
-    for (const id of ['cover', ...chapters.map(([id]) => id)]) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+      setActiveIndex(current);
     }
-    return () => observer.disconnect();
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(locate);
+    }
+    const resize = new ResizeObserver(schedule);
+    for (const section of sections) resize.observe(section);
+    if (header.current) resize.observe(header.current);
+    const cover = document.getElementById('cover');
+    if (cover) resize.observe(cover);
+    locate();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('pageshow', schedule);
+    };
   }, []);
 
   useEffect(() => {
     if (!open) return;
     const onOutside = (event: PointerEvent | FocusEvent) => {
-      if (event.target instanceof Node && !menu.current?.contains(event.target)) setOpen(false);
+      if (event.target instanceof Node && !guide.current?.contains(event.target)) setOpen(false);
     };
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -47,37 +78,59 @@ export default function ChapterNavigation({ repo }: { repo: string }) {
         toggle.current?.focus();
       }
     };
+    const desktop = window.matchMedia('(min-width: 1040px)');
+    const onDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener('change', onDesktop);
     document.addEventListener('pointerdown', onOutside);
     document.addEventListener('focusin', onOutside);
     document.addEventListener('keydown', onEscape);
     return () => {
+      desktop.removeEventListener('change', onDesktop);
       document.removeEventListener('pointerdown', onOutside);
       document.removeEventListener('focusin', onOutside);
       document.removeEventListener('keydown', onEscape);
     };
   }, [open]);
 
-  return <header className="site-header">
+  const current = chapters[activeIndex];
+  const count = folio(chapters.length);
+  const bookPosition = current
+    ? `${t('Chapter')} ${folio(activeIndex + 1)} / ${count}`
+    : t('{count} chapters').replace('{count}', count);
+  const positionLabel = current ? t(current[1]) : t('Cover');
+  const position = <div className="reading-position">
+    <span className="reading-folio">{bookPosition}</span>
+    <span className="reading-title">{positionLabel}</span>
+  </div>;
+
+  return <header ref={header} className="site-header" data-current-chapter={current?.[0] ?? 'cover'}>
     <div className="header-inner">
-      <a href="#top" aria-label={t('Geek Mind home')}><Wordmark /></a>
+      <a className="guide-home" href="#top" aria-label={t('Geek Mind home')}><Wordmark /></a>
+      {position}
       <div className="header-actions">
-        <nav className="header-shortcuts" aria-label={t('Featured chapters')}>
-          {([chapters[0], chapters[3]] as const).map(([id, title]) =>
-            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{t(title)}</a>)}
-        </nav>
-        <div className="index-menu" ref={menu}>
-          <button type="button" ref={toggle} className="index-toggle" aria-expanded={open} aria-controls="chapter-index" onClick={() => setOpen(!open)}>
-            {open ? <X size={17} aria-hidden="true" /> : <List size={17} aria-hidden="true" />} {t('Contents')}
-          </button>
-          <nav id="chapter-index" className="page-toc" aria-label={t('On this page')} hidden={!open}>
-            {chapters.map(([id, title], i) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => {
-              setOpen(false);
-              document.getElementById(id)?.focus({ preventScroll: true });
-            }}><span>0{i + 1}</span>{t(title)}</a>)}
-          </nav>
-        </div>
         <LanguageSwitch />
         <a className="header-github" href={repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+    <div className="chapter-guide" ref={guide}>
+      <div className="guide-inner">
+        {position}
+        <button type="button" ref={toggle} className="index-toggle" aria-expanded={open} aria-controls="chapter-index" onClick={() => setOpen(value => !value)}>
+          {t('Contents')}<ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <nav id="chapter-index" className="page-toc" data-open={open} aria-label={t('On this page')}>
+          {chapters.map(([id, title], index) =>
+            <a key={id} href={`#${id}`} aria-current={index === activeIndex ? 'location' : undefined}
+              onClick={event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                setOpen(false);
+                document.getElementById(id)?.focus({ preventScroll: true });
+              }}>
+              <span className="guide-tab-folio">{folio(index + 1)}</span>
+              <span className="guide-tab-title">{t(title)}</span>
+            </a>
+          )}
+        </nav>
       </div>
     </div>
   </header>;

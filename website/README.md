@@ -15,7 +15,9 @@ pnpm dev
 
 ## Chapters and media
 
-The cover is an original SVG engraving of a manipulator lifting a cube, mounted inside a graduated optical instrument. The bezel settles once on entry. Visitors who request reduced motion see the static composition. The paper, ink, and optical framing take their visual cue from the [Claude Fable film](https://x.com/claudeai/status/2094848572143407483). The drawing lives in [EmbodimentPlate.tsx](components/EmbodimentPlate.tsx).
+The cover shows the original animated SVG sequence of a legged Go2, wheeled Go2, Ranger and PiPER. A playback control sits below the artwork. With reduced motion enabled the scene starts paused. Run `node scripts/check-scene.mjs` to check the animation or open `?scene-review&t=14.2` on the development server to inspect the Ranger pose. [Model artwork and sources](components/embodiment/)
+
+Seven chapter openers pair large folio numbers and names with ruled paper backgrounds. A sticky guide follows the current chapter and provides direct links across the page. Section identifiers are shared by the guide, headings and deep links. The editorial palette follows the [Claude Fable film](https://x.com/claudeai/status/2094848572143407483).
 
 | Chapter | Material |
 | --- | --- |
@@ -27,7 +29,7 @@ The cover is an original SVG engraving of a manipulator lifting a cube, mounted 
 | 06 · Benchmarks | Optimus-1 / Minecraft and StarDojo / Stardew Valley. The [Optimus-1 data](../docs/assets/optimus-benchmark.json) defines the 24.36% mean over five advanced groups and identifies the wooden-shovel replay separately. |
 | 07 · Resources | Source, deployment documentation and project coverage. |
 
-The profile photograph of a Go2 with an AgileX PiPER arm was supplied by the project owner. The combined profile links to a deployment guide for Go2 with ARX and ROS 2 Foxy. The Go2 + Mid360 profile has its own ROS 2 Humble guide. The optional **Four embodiments in motion** disclosure loads the earlier Go2, wheeled Go2, Ranger and PiPER artwork. For the animated models, run `node scripts/check-scene.mjs` or open `?scene-review&t=14.2` on the development server. [Model artwork and sources](components/embodiment/)
+The profile photograph of a Go2 with an AgileX PiPER arm was supplied by the project owner. The combined profile links to a deployment guide for Go2 with ARX and ROS 2 Foxy. The Go2 + Mid360 profile has its own ROS 2 Humble guide.
 
 The archived Microduck integration and its recorded recovery evidence are available through the [Microduck guide](../MICRODUCK.md).
 
