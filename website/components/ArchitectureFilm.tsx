@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, GitFork, Play, RotateCcw, ScanLine, ShieldCheck, Workflow } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import './ArchitectureFilm.css';
 
@@ -8,11 +8,11 @@ const film = `${media}-flow.mp4?v=vector`;
 const source = 'https://github.com/awesomeNabi/MAGIC/blob/803b9f1c919d73147f04573b96e51b9bf299196d/src/magic_harness';
 const filmSource = 'https://github.com/awesomeNabi/Geek-Mind/tree/main/website/scripts/architecture-film';
 const chapters = [
-  { start: 0, title: 'External inputs', icon: ScanLine },
-  { start: 6, title: 'Durable DAG', icon: Workflow },
-  { start: 15, title: 'Embodiment routing', icon: GitFork },
-  { start: 24, title: 'Layered verification', icon: ShieldCheck },
-  { start: 32, title: 'Failure recovery', icon: RotateCcw },
+  { start: 0, title: 'External inputs' },
+  { start: 6, title: 'Durable DAG' },
+  { start: 15, title: 'Embodiment routing' },
+  { start: 24, title: 'Layered verification' },
+  { start: 32, title: 'Failure recovery' },
 ];
 
 function timestamp(seconds: number) {
@@ -82,30 +82,33 @@ export default function ArchitectureFilm() {
         {!started && !failed && <button className="architecture-play" type="button" onClick={() => {
           if (videoRef.current) play(videoRef.current, true);
         }}><Play size={19} fill="currentColor" aria-hidden="true" />{t('Play architecture film')}</button>}
-        {failed && <a className="architecture-play" href={film}>{t('Open video')}<ArrowUpRight size={16} aria-hidden="true" /></a>}
+        {failed && <a className="architecture-play" href={film}>{t('Open video')}</a>}
       </div>
       <figcaption>
         <span>{t('From external inputs to verified action')}</span>
-        <a href={film} target="_blank" rel="noopener noreferrer">{t('Open video')}<ArrowUpRight size={14} aria-hidden="true" /></a>
+        <a href={film} target="_blank" rel="noopener noreferrer">{t('Open video')}</a>
       </figcaption>
     </figure>
 
-    <ol className="architecture-chapters" aria-label={t('Architecture film chapters')}>
-      {chapters.map(({ start, title, icon: Icon }) => <li key={start}>
-        <button type="button" data-architecture-time={start} aria-controls="architecture-video" aria-current={activeChapter === start ? 'true' : undefined} onClick={() => jumpToChapter(start)}>
-          <Icon size={17} aria-hidden="true" />
-          <span><span className="architecture-chapter-time">{timestamp(start)}</span>{t(title)}</span>
-        </button>
-      </li>)}
-    </ol>
+    <div className="architecture-cue-sheet">
+      <p id="architecture-chapters-label">{t('Architecture film chapters')}</p>
+      <ol className="architecture-chapters" aria-labelledby="architecture-chapters-label">
+        {chapters.map(({ start, title }) => <li key={start}>
+          <button type="button" data-architecture-time={start} aria-controls="architecture-video" aria-current={activeChapter === start ? 'true' : undefined} onClick={() => jumpToChapter(start)}>
+            <span className="architecture-chapter-time">{timestamp(start)}</span>
+            <span>{t(title)}</span>
+          </button>
+        </li>)}
+      </ol>
+    </div>
 
     <div className="architecture-scope">
       <p>{t('TaskRuntime schedules dependency-ready DAG nodes and saves plan and node state to SQLite. The RoboVerse and LIBERO arm runs use AgentRuntime with the same execution gateway and an independent checker for each environment.')}</p>
       <ul aria-label={t('Implementation sources')}>
-        <li><a href={`${source}/tasks/runtime.py`} target="_blank" rel="noopener noreferrer" className="inline-link">{t('DAG runtime')}<ArrowUpRight size={13} aria-hidden="true" /></a></li>
-        <li><a href={`${source}/execution/gateway.py`} target="_blank" rel="noopener noreferrer" className="inline-link">{t('Execution gateway')}<ArrowUpRight size={13} aria-hidden="true" /></a></li>
-        <li><a href={`${source}/runtime/arm_runtime.py`} target="_blank" rel="noopener noreferrer" className="inline-link">{t('Arm runs and final verification')}<ArrowUpRight size={13} aria-hidden="true" /></a></li>
-        <li><a href={filmSource} target="_blank" rel="noopener noreferrer" className="inline-link">{t('SVG film source')}<ArrowUpRight size={13} aria-hidden="true" /></a></li>
+        <li><a href={`${source}/tasks/runtime.py`} target="_blank" rel="noopener noreferrer" className="inline-link">{t('DAG runtime')}</a></li>
+        <li><a href={`${source}/execution/gateway.py`} target="_blank" rel="noopener noreferrer" className="inline-link">{t('Execution gateway')}</a></li>
+        <li><a href={`${source}/runtime/arm_runtime.py`} target="_blank" rel="noopener noreferrer" className="inline-link">{t('Arm runs and final verification')}</a></li>
+        <li><a href={filmSource} target="_blank" rel="noopener noreferrer" className="inline-link">{t('SVG film source')}</a></li>
       </ul>
     </div>
   </div>;

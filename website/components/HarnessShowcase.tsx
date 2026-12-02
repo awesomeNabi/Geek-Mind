@@ -1,4 +1,4 @@
-import { Aperture, ArrowDownRight, ArrowUpRight, Code2, GitFork, Play, ScanLine } from 'lucide-react';
+import { Aperture, Code2, GitFork, Play, ScanLine } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLanguage } from '@/lib/i18n';
@@ -61,14 +61,14 @@ function Replay({ clip }: { clip: typeof clips[number] }) {
       </video>
       {!started && !failed && <button type="button" className="harness-play" aria-label={playLabel} onClick={() => {
         void video.current?.play().then(() => video.current?.focus()).catch(() => setFailed(true));
-      }}><Play size={20} fill="currentColor" /></button>}
+      }}><Play size={18} fill="currentColor" aria-hidden="true" /></button>}
     </div>
     <figcaption className="harness-replay-caption">
       <div>
-        <strong>{t(clip.scene)}{'liftCm' in clip && <span className="harness-lift"> · {t('{cm} cm lift').replace('{cm}', clip.liftCm.toFixed(2))}</span>}</strong>
+        <strong>{t(clip.scene)}{'liftCm' in clip && <span className="harness-lift"> {t('{cm} cm lift').replace('{cm}', clip.liftCm.toFixed(2))}</span>}</strong>
         <p>{t(clip.description)}</p>
       </div>
-      <a href={`${media}.mp4`} target="_blank" rel="noopener noreferrer">{t('Open video')}<ArrowUpRight size={14} /></a>
+      <a href={`${media}.mp4`} target="_blank" rel="noopener noreferrer">{t('Open video')}</a>
     </figcaption>
   </figure>;
 }
@@ -77,44 +77,48 @@ export default function HarnessShowcase() {
   const { t } = useLanguage();
 
   return <section className="harness-showcase" aria-labelledby="harness-simulation-title">
-    <h3 id="harness-simulation-title" className="embodiment-subsection-title">{t('One schema, three robots')}</h3>
-    <p className="section-intro">{t('Three robot arms share the same goal of picking up a cube and lifting it at least 10 cm. The agent uses one action schema. Each binding translates those actions to the robot and scene it controls.')}</p>
+    <div className="harness-introduction">
+      <h3 id="harness-simulation-title" className="embodiment-subsection-title">{t('One schema, three robots')}</h3>
+      <p className="section-intro">{t('Three robot arms share the same goal of picking up a cube and lifting it at least 10 cm. The agent uses one action schema. Each binding translates those actions to the robot and scene it controls.')}</p>
+    </div>
     <Tabs defaultValue="reel" className="harness-screening">
       <TabsList variant="line" className="harness-clip-tabs" aria-label={t('RoboVerse replays')}>
         {clips.map(clip => <TabsTrigger value={clip.id} key={clip.id}>
-          {clip.id === 'reel' && <Play size={14} />}{t(clip.name)}
+          {clip.id === 'reel' && <Aperture size={16} aria-hidden="true" />}{t(clip.name)}
         </TabsTrigger>)}
       </TabsList>
       {clips.map(clip => <TabsContent value={clip.id} key={clip.id}><Replay clip={clip} /></TabsContent>)}
     </Tabs>
     <div className="harness-footage-note">
       <p>{t('Three paired robot and scene runs in RoboVerse. The same scripted reference policy uses RGB-D to compute waypoints with each binding’s grasp orientation. Video replays are rendered from recorded simulator states.')}</p>
-      <a href="./media/roboverse-evidence.json" target="_blank" rel="noopener noreferrer">{t('Run evidence')}<ArrowUpRight size={14} /></a>
+      <a href="./media/roboverse-evidence.json" target="_blank" rel="noopener noreferrer">{t('Run evidence')}</a>
     </div>
 
     <h4 className="harness-mechanism-title">{t('How one action reaches three robots')}</h4>
     <Tabs defaultValue="schema" className="harness-mechanism">
       <TabsList variant="line" className="harness-layer-tabs" aria-label={t('Harness layers')}>
         {layers.map(({ icon: Icon, ...layer }) => <TabsTrigger value={layer.id} key={layer.id}>
-          <Icon size={17} />{t(layer.label)}
+          <Icon size={17} aria-hidden="true" />{t(layer.label)}
         </TabsTrigger>)}
       </TabsList>
       {layers.map(layer => <TabsContent value={layer.id} key={layer.id} className="harness-layer-panel">
         <div>
           <h5>{t(layer.title)}</h5>
           <p>{t(layer.description)}</p>
-          <a className="inline-link" href={`${source}/${layer.file}`} target="_blank" rel="noopener noreferrer">{t(layer.link)}<ArrowUpRight size={14} /></a>
+          <a className="inline-link" href={`${source}/${layer.file}`} target="_blank" rel="noopener noreferrer">{t(layer.link)}</a>
         </div>
-        <pre tabIndex={0} aria-label={t('Interface example')}><code>{layer.code}</code></pre>
+        <figure className="harness-code">
+          <figcaption>{t('Interface example')}</figcaption>
+          <pre tabIndex={0}><code>{layer.code}</code></pre>
+        </figure>
       </TabsContent>)}
     </Tabs>
 
     <aside className="harness-engine" aria-labelledby="harness-engine-title">
-      <ArrowDownRight size={22} aria-hidden="true" />
+      <h4 id="harness-engine-title">{t('The same contract across simulators')}</h4>
       <div>
-        <h4 id="harness-engine-title">{t('The same contract across simulators')}</h4>
         <p>{t('In a separate check, RoboVerse MuJoCo joint-position control and LIBERO-Agent metric OSC compiled the same batch schema for their shared actions. The native verifiers passed a cube lift in RoboVerse and a soup-can placement in LIBERO.')}</p>
-        <a className="inline-link" href={harness} target="_blank" rel="noopener noreferrer">{t('Harness source')}<ArrowUpRight size={14} /></a>
+        <a className="inline-link" href={harness} target="_blank" rel="noopener noreferrer">{t('Harness source')}</a>
       </div>
     </aside>
   </section>;

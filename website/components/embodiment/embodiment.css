@@ -1,39 +1,11 @@
-.hero-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-}
-.hero-copy {
-  min-width: 0;
-}
-.hero-content h1 {
-  font-size: clamp(65px, 7.3vw, 104px);
-  letter-spacing: -5.5px;
-  white-space: nowrap;
-}
-html[lang=zh-CN] .hero-content h1 {
-  letter-spacing: -0.05em;
-}
-.hero-content .hero-title {
-  font-size: clamp(29px, 3.25vw, 44px);
-}
-.hero-content .hero-summary {
-  font-size: 14px;
-}
-.hero-content .project-links {
-  gap: 18px 24px;
-}
-.hero-content .project-links a {
-  font-size: 13px;
-}
 .embodiment-scene {
   position: relative;
   width: 100%;
   aspect-ratio: 1;
   isolation: isolate;
   align-self: center;
-  max-width: 650px;
+  max-width: 480px;
+  margin: 0 auto;
   overflow: hidden;
 }
 .embodiment-svg {
@@ -77,19 +49,19 @@ html[lang=zh-CN] .scene-subheading {
   font-family: "Roboto Mono", "PingFang SC", monospace;
   font-size: 10px;
   letter-spacing: 0.2px;
-  color: #a8a69f;
+  color: #675f52;
 }
 .scene-stages > span {
   white-space: nowrap;
 }
 .scene-stages .active {
-  color: #446c55;
+  color: var(--oxide);
 }
 .scene-caption button {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
   border: 0;
   background: transparent;
   color: #657466;
@@ -122,78 +94,4 @@ html[lang=zh-CN] .scene-subheading {
 }
 .embodiment-debug {
   overflow: visible;
-}
-@media (min-width: 1101px) and (max-width: 1499px) {
-  .hero-content {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
-    gap: 0;
-  }
-  .hero-content h1 {
-    font-size: clamp(59px, 6.35vw, 92px);
-  }
-  .hero-content .hero-title {
-    font-size: clamp(29px, 2.75vw, 41px);
-  }
-  .hero-content .hero-summary {
-    font-size: 13px;
-  }
-  .hero-content .hero-summary .desktop-break {
-    display: none;
-  }
-  .hero-content .hero-meta {
-    font-size: 10px;
-  }
-  .hero-content .hero-meta span + span:before {
-    padding: 0 10px;
-  }
-  .hero-content .project-links {
-    gap: 13px;
-  }
-  .hero-content .project-links a {
-    font-size: 11px;
-  }
-  .scene-stages {
-    gap: 10px;
-    font-size: 9px;
-  }
-}
-@media (max-width: 800px) {
-  .hero-content {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .hero-content h1 {
-    font-size: clamp(64px, 12vw, 104px);
-  }
-  .hero-content .hero-title {
-    font-size: clamp(34px, 5.8vw, 46px);
-  }
-  .hero-content .hero-summary {
-    font-size: 16px;
-  }
-  .hero-content .project-links a {
-    font-size: 14px;
-  }
-  .embodiment-scene {
-    max-width: 540px;
-    justify-self: center;
-    margin: -12px 0 20px;
-  }
-  .scene-stages {
-    gap: 8px;
-    font-size: 10px;
-  }
-}
-@media (max-width: 390px) {
-  html[lang=zh-CN] .hero-content h1 {
-    font-size: clamp(52px, 16.4vw, 64px);
-  }
-  .scene-stages {
-    gap: 4px;
-    font-size: 8px;
-  }
-  .scene-caption button {
-    width: 22px;
-    height: 22px;
-  }
 }

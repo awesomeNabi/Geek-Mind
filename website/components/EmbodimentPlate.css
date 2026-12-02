@@ -1,0 +1,17 @@
+.embodiment-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .embodiment-plate__bezel {
+    transform-origin: 300px 246px;
+    animation: embodiment-bezel-settle 3.6s cubic-bezier(.18, .72, .25, 1) both;
+  }
+
+  @keyframes embodiment-bezel-settle {
+    from { transform: rotate(-9deg); }
+    to { transform: rotate(0); }
+  }
+}

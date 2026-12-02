@@ -1,49 +1,72 @@
 # Geek Mind project website
 
-Public project page: https://awesomeNabi.github.io/Geek-Mind/
-
-This static React / Vite site is deployed by `.github/workflows/pages.yml`. GitHub Pages must use **GitHub Actions** as its source. It requires no login, server, or robot connection.
+The [Geek Mind project page](https://awesomeNabi.github.io/Geek-Mind/) is a bilingual static React / Vite site. The [Pages workflow](../.github/workflows/pages.yml) builds it with GitHub Actions and publishes the result to GitHub Pages.
 
 ## Local development
 
-From this directory, with Node.js 22 and pnpm 11.19.0:
+Run these commands from `website/` with Node.js 22 and pnpm 11.19.0.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## Build and preview
+`pnpm build` checks TypeScript and generates `dist/`. Use `pnpm preview` to serve that build. Relative asset paths support project URLs such as `/Geek-Mind/`. Each build copies project media into the site from [docs/assets](../docs/assets/). Edit the original media there.
+
+## Chapters and media
+
+The cover is an original SVG engraving of a manipulator lifting a cube, mounted inside a graduated optical instrument. The bezel settles once on entry. Visitors who request reduced motion see the static composition. The paper, ink, and optical framing take their visual cue from the [Claude Fable film](https://x.com/claudeai/status/2094848572143407483). The drawing lives in [EmbodimentPlate.tsx](components/EmbodimentPlate.tsx).
+
+| Chapter | Material |
+| --- | --- |
+| 01 · Robot trials | A shared action schema, three paired RoboVerse arm and scene trials, their recorded state replays and runtime evidence. Deployment profiles for Go2, ARX X5 and a mobile manipulator follow at `#embodiments`. |
+| 02 · Runtime overview | The 2:34 user–agent recording with Chinese dialogue, plus the operator-interface walkthrough. |
+| 03 · Task loop | Five vector studies follow observation, fusion, planning, execution and verification. |
+| 04 · Architecture film | A 44-second animation follows external input, SQLite-backed DAG execution, embodiment routing, layered verification and recovery. The player includes a five-entry cue sheet and English and Chinese captions. [SVG scenes and renderer](scripts/architecture-film/) |
+| 05 · Field demonstration | The original narrated project video shows the runtime in a physical environment. |
+| 06 · Benchmarks | Optimus-1 / Minecraft and StarDojo / Stardew Valley. The [Optimus-1 data](../docs/assets/optimus-benchmark.json) defines the 24.36% mean over five advanced groups and identifies the wooden-shovel replay separately. |
+| 07 · Resources | Source, deployment documentation and project coverage. |
+
+The profile photograph of a Go2 with an AgileX PiPER arm was supplied by the project owner. The combined profile links to a deployment guide for Go2 with ARX and ROS 2 Foxy. The Go2 + Mid360 profile has its own ROS 2 Humble guide. The optional **Four embodiments in motion** disclosure loads the earlier Go2, wheeled Go2, Ranger and PiPER artwork. For the animated models, run `node scripts/check-scene.mjs` or open `?scene-review&t=14.2` on the development server. [Model artwork and sources](components/embodiment/)
+
+The archived Microduck integration and its recorded recovery evidence are available through the [Microduck guide](../MICRODUCK.md).
+
+## Language and type
+
+The **CN / EN** control switches page copy, controls, accessible labels, document language and metadata. English is the initial default. The browser stores the selected language when local storage is available. Edit [translations.ts](lib/translations.ts) for Chinese text, [i18n.tsx](lib/i18n.tsx) for language state, and [globals.css](app/globals.css) for typography and layout.
+
+The Chinese display face, Geek Mind Song, is a WOFF2 subset of Noto Serif CJK SC Regular v2.001. The subset includes the characters used in the current translations. A system Chinese serif stack supplies additional characters. Roboto Mono and Source Han Sans CN are also available locally. [Noto Serif subset license](public/fonts/GeekMindSong-OFL.txt) · [Roboto Mono license](public/fonts/OFL.txt) · [Source Han Sans license](public/fonts/SourceHanSans-OFL.txt)
+
+To refresh the display font after editing the translations, run the following from `website/` with Python 3, fontTools and Brotli. The source used here is the SC face at index 2 in Debian's `fonts-noto-cjk` package version `1:20220127+repack1-1`. The code preserves its copyright and license records and gives the subset its own family and PostScript names. [Upstream font source](https://github.com/notofonts/noto-cjk/tree/main/Serif)
 
 ```sh
-pnpm build
-pnpm preview
+python3 - <<'PY'
+from pathlib import Path
+from fontTools import subset
+from fontTools.ttLib import TTFont
+
+font = TTFont('/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc',
+              fontNumber=2, recalcTimestamp=False)
+assert font['name'].getDebugName(1) == 'Noto Serif CJK SC'
+options = subset.Options()
+options.name_IDs = options.name_languages = ['*']
+options.layout_features = []
+worker = subset.Subsetter(options)
+worker.populate(text=Path('lib/translations.ts').read_text(encoding='utf-8'))
+worker.subset(font)
+
+family, postscript = 'Geek Mind Song', 'GeekMindSong-Regular'
+names = {1: family, 3: postscript + '-2.001', 4: family + ' Regular', 6: postscript}
+for record in font['name'].names:
+    if record.nameID in names:
+        record.string = names[record.nameID].encode(record.getEncoding())
+cff = font['CFF '].cff
+cff.fontNames = [postscript]
+top = cff.topDictIndex[0]
+top.FamilyName, top.FullName = family, family + ' Regular'
+for index, fd in enumerate(top.FDArray):
+    fd.FontName = f'{postscript}-{index}'
+font.flavor = 'woff2'
+font.save('public/fonts/GeekMindSong-Regular.woff2')
+PY
 ```
-
-The build checks TypeScript and generates `dist/`. Relative asset paths support GitHub project paths such as `/Geek-Mind/`.
-
-Edit `app/page.tsx` for content and interactions, and `app/globals.css` for layout and responsive styles. `index.html` contains metadata.
-
-Typography follows the selected language. English preserves the original Georgia display headings and italic wordmark, Roboto Mono body and UI, and original hero letter spacing and responsive sizes. Only `html[lang=zh-CN]` switches display headings, dialogs and SVG scene titles to the self-hosted **Source Han Sans CN (思源黑体)** variable font; Chinese body text keeps Roboto Mono with Chinese fallbacks. The unmodified Simplified Chinese regional font from [Adobe Source Han Sans](https://github.com/adobe-fonts/source-han-sans/blob/release/Variable/WOFF2/TTF/Subset/SourceHanSansCN-VF.ttf.woff2) is bundled at `public/fonts/SourceHanSansCN-VF.woff2` (7.7 MB), with its SIL Open Font License at `public/fonts/SourceHanSans-OFL.txt`. It includes the full regional glyph set so new Chinese headings do not require rebuilding a text-specific font subset. `font-display: swap` keeps text visible while the font loads.
-
-The top-right **CN / EN** buttons switch all page copy, controls, accessible labels, the document language and metadata without reloading. English is the initial default; the selected language is saved in `localStorage` when available. Edit `lib/translations.ts` for Chinese copy and `lib/i18n.tsx` for language state. Product names, original architecture artwork, videos and recorded action commands retain their source language.
-
-The combined embodiment tab uses the project owner's original `../docs/assets/go2-piper-combined.jpg` (Go2 with an AgileX PiPER arm), displayed at its original 4:3 aspect ratio. This photo does not establish PiPER runtime support; the linked legacy ARX/Foxy guide is explicitly identified separately.
-
-The hero uses the original detailed silver SVG dog throughout the footed and wheeled stages, including its curved shells, sensors, joints and UNITREE marking. The four-second presentation applies only a gentle rigid rotation (at most ±2.2°) and translation to the whole illustration. There is no switch to the simplified 3D model, perspective stretch or 360° orbit. The 24-second loop runs through legged Go2, wheeled Go2, a Ranger mobile base and PiPER. Ranger is drawn from [AgileX's official product photos](https://global.agilex.ai/products/ranger), retaining the silver panels, dark deck, battery, suspension and four wheels. Its body stays rigid while the wheels steer and the chassis travels sideways and returns. Check shape preservation and transition continuity with `node scripts/check-scene.mjs`; use `?scene-review&t=14.2` on the dev server to inspect the Ranger keyframe. These controls are absent from the production build.
-
-Section 01 leads with the real-world user–agent demonstration, with a smaller operator-interface walkthrough underneath. The hero Demo link jumps directly to the new player. The supplied `demo_v1.mp4` is kept intact as `../docs/assets/geek-mind-real-world-demo.mp4` (2:34, H.264/AAC); its poster is a frame from that recording. The player keeps the original audio, uses native controls and inline playback, and loads the video only when requested. The earlier project video remains in section 05.
-
-The archived Microduck recovery materials describe the successful natural-language recovery task from `console-e3a48a62` (10 November 2026): visit the bathroom, save a photo, then reach the kitchen, turn a full circle, and sit. Four model proposals, three execution failures, and ten physical attempts are published in the sanitized `../docs/assets/microduck-recovery-case.json`. The four-version plan explorer renders readable action names, verified progress retained across revisions, live-pose context, failure feedback, shared action budgets, and an event scrubber. The expandable evidence table includes every successful and failed attempt; original structured proposals are available without publishing model reasoning, credentials, or local paths. Later console commands, including the mistyped exit instruction, are excluded from the selected task.
-
-The main `microduck-recovery-plan.gif` re-renders that source log as an animated plan walkthrough, with waiting time compressed. It is explicitly a log reconstruction, not robot camera footage. `microduck-recovery-bathroom.jpg` is the photo actually saved in the successful task. Two fresh, isolated repetitions were also recorded while preparing the page; both ended in failure. The expandable `microduck-recovery-rerun.gif` shows actual robot cameras and live plans from the second repetition, labels its FAILED outcome, and does not serve as evidence for the earlier successful task. Both GIFs have static posters and play/pause controls; reduced-motion users start with the plan poster. Edit `components/MicroduckSimulation.tsx`, `components/MicroduckRecovery.css`, and `lib/microduck-translations.ts` for the bilingual presentation. The fixed `/demo` media is archived alongside the recovery recordings.
-
-The linked `integrations/microduck/` source is the previously published integration baseline. The archived planning and recovery evidence records a later run. The case artifacts can be inspected independently of runtime installation.
-
-The benchmark section presents Optimus-1 and StarDojo. Edit `components/OptimusBenchmark.tsx` for the Optimus score, execution flow, replay controls, and expandable action trace. Its result definition and recorded episode data come from `../docs/assets/optimus-benchmark.json`; the same JSON is published with the media for inspection. The 24.36% overall is the mean of five advanced groups, separate from the wooden-shovel demonstration. The original GIF loads when the visitor selects play; stop restores a static first-frame poster.
-
-Project media is copied from `../docs/assets/` before development or building. Update the original media there; the copied files are ignored by Git. The frontend poster is derived from the existing GIF. Hardware attribution is preserved in the footer and the media attribution file; font licensing is in `public/fonts/OFL.txt`.
-
-Visual reference: https://robbyant-research.github.io/Zero-WAM/
-
-The Go2 + Mid360 / Humble and legacy Go2 + ARX / Foxy deployment profiles remain distinct. Website changes do not modify the robotics runtime.
